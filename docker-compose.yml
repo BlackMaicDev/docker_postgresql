@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: jsfamily_db  # เปลี่ยนชื่อ database ของคุณ
+      POSTGRES_USER: jsfamily_user      # เปลี่ยน username ของคุณ
+      POSTGRES_PASSWORD: sS5010100138    # เปลี่ยน password ของคุณ
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: dongjs.dev@gmail.com # เปลี่ยนอีเมลสำหรับล็อกอิน pgAdmin
+      PGADMIN_DEFAULT_PASSWORD: sS5010100138  # เปลี่ยนรหัสผ่านสำหรับล็อกอิน pgAdmin
+    ports:
+      - "8001:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
